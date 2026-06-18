@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase Orders</title>
+    <script src="./script.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./style.css"></script>
+</head>
+<body>
+    <nav class="bg-white shadow-lg px-8 py-4 flex justify-between items-center">
+
+    <h1 class="text-2xl font-bold text-indigo-600">
+        Pharmacy Management System
+    </h1>
+
+    <div class="flex gap-6">
+
+        <a
+            href="/"
+            class="text-gray-700 hover:text-indigo-600 font-semibold">
+            Dashboard
+        </a>
+
+        <a
+            href="/medicines"
+            class="text-gray-700 hover:text-indigo-600 font-semibold">
+            Medicines
+        </a>
+
+        <a
+            href="/billing"
+            class="text-gray-700 hover:text-indigo-600 font-semibold">
+            Billing
+        </a>
+
+        <a
+            href="/purchase"
+            class="text-gray-700 hover:text-indigo-600 font-semibold">
+            Purchase Orders
+        </a>
+
+    </div>
+
+</nav>
+    <div class="grid grid-cols-3 gap-6 mt-6">
+
+    <div class="bg-white p-6 rounded-3xl shadow border-b">
+
+        <h3 class="text-gray-500">
+            <a href="/frontend/purchase-orders.html" class="hover:text-indigo-600"></a>Pending Orders
+        </h3>
+
+        <p
+            id="pendingOrders"
+            class="text-4xl font-bold text-orange-500">
+
+            0
+
+        </p>
+
+    </div>
+
+    <div class="bg-white p-6 rounded-3xl shadow border-b">
+
+        <h3 class="text-gray-500">
+            Approved Orders
+        </h3>
+
+        <p
+            id="approvedOrders"
+            class="text-4xl font-bold text-green-500">
+
+            0
+
+        </p>
+
+    </div>
+
+</div>
+
+<div class="bg-white rounded-3xl shadow-xl p-8 overflow-x-auto">
+
+    <table class="w-full table-auto border-collapse">
+
+        <thead>
+
+            <tr class="border-b bg-gray-50">
+
+                <th class="p-4 text-left font-bold whitespace-nowrap">PO ID</th>
+                <th class="p-4 text-left font-bold whitespace-nowrap">Medicine</th>
+                <th class="p-4 text-left font-bold whitespace-nowrap">Supplier</th>
+                <th class="p-4 text-left font-bold whitespace-nowrap">Quantity</th>
+                <th class="p-4 text-left font-bold whitespace-nowrap">Date</th>
+                <th class="p-4 text-left font-bold whitespace-nowrap">Status</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="purchaseOrderTable">
+
+        </tbody>
+
+    </table>
+
+</div>
+</body>
+</html>

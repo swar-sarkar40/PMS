@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Billing - Pharmacy Management System</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./script.js"></script>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 to-blue-100 min-h-screen font-sans">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-lg px-8 py-4 flex justify-between items-center">
+
+    <h1 class="text-2xl font-bold text-indigo-600">
+        Pharmacy Management System
+    </h1>
+
+    <div class="flex gap-6">
+
+        <a
+            href="/"
+            class="text-gray-700 hover:text-indigo-600 font-semibold">
+            Dashboard
+        </a>
+
+        <a
+            href="/medicines"
+            class="text-gray-700 hover:text-indigo-600 font-semibold">
+            Medicines
+        </a>
+
+        <a
+            href="/billing"
+            class="text-gray-700 hover:text-indigo-600 font-semibold">
+            Billing
+        </a>
+
+        <a
+            href="/purchase"
+            class="text-gray-700 hover:text-indigo-600 font-semibold">
+            Purchase Orders
+        </a>
+
+    </div>
+
+</nav>
+
+  <!-- Main Section -->
+  <section class="max-w-7xl mx-auto px-6 py-10">
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+      <!-- Billing Form -->
+      <div class="lg:col-span-2 bg-white rounded-3xl shadow-xl p-8">
+
+        <div class="flex justify-between items-center mb-8">
+          <h2 class="text-3xl font-bold text-gray-800">
+            Generate Bill
+          </h2>
+
+          <span class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-xl font-semibold">
+            Bill ID: #1001
+          </span>
+        </div>
+
+        <!-- Customer Details -->
+        <div class="bg-white p-6 rounded-3xl shadow-lg mb-6">
+
+    <h3 class="text-xl font-bold mb-4">
+        Customer Details
+    </h3>
+
+    <div class="grid grid-cols-2 gap-4">
+
+        <div>
+
+            <label class="block mb-2">
+                Existing Customer
+            </label>
+
+            <select
+                id="customer_id"
+                class="w-full border p-3 rounded-xl">
+
+                <option value="">
+                    Walk-in Customer
+                </option>
+
+            </select>
+
+        </div>
+
+        <div>
+
+            <label class="block mb-2">
+                Customer Name
+            </label>
+
+            <input
+                id="customer_name"
+                type="text"
+                placeholder="Enter customer name"
+                class="w-full border p-3 rounded-xl">
+
+        </div>
+
+    </div>
+
+</div>
+
+        <!-- Medicine Table -->
+        <div>
+          <div class="flex justify-between items-center mb-5">
+            <h3 class="text-2xl font-semibold text-gray-700">
+              Medicine Details
+            </h3>
+
+            <!-- <button class="bg-green-600 hover:bg-green-700 text-white px-5 py-3 rounded-xl font-semibold transition duration-300">
+              Add Medicine
+            </button> -->
+          </div>
+
+          <div class="overflow-x-auto mb-5">
+            <table class="w-full border-collapse rounded-2xl overflow-hidden">
+              <thead>
+                <tr class="bg-indigo-100 text-gray-700">
+                  <th class="p-4 text-left">Medicine</th>
+                  <th class="p-4 text-left">Price</th>
+                  <th class="p-4 text-left">Quantity</th>
+                  <th class="p-4 text-left">Subtotal</th>
+                  <th class="p-4 text-left">Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="billTableBody">
+                
+              </tbody>
+            </table>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+
+            <select
+                id="medicine_id"
+                class="p-4 border rounded-2xl">
+
+                <option value="">
+                    Select Medicine
+                </option>
+
+            </select>
+
+            <input
+                id="quantity"
+                type="number"
+                min="1"
+                placeholder="Quantity"
+                class="p-4 border rounded-2xl">
+
+            <button
+                onclick="addMedicineToBill()"
+                class="bg-green-600 hover:bg-green-700 text-white rounded-2xl font-semibold">
+
+                Add Medicine
+
+            </button>
+
+        </div>
+        </div>
+      </div>
+
+      <!-- Bill Summary -->
+      <div class="bg-white rounded-3xl shadow-xl p-8 h-fit">
+
+        <h2 class="text-3xl font-bold text-gray-800 mb-8">
+          Bill Summary
+        </h2>
+
+        <div class="space-y-5">
+
+          <div class="flex justify-between text-lg">
+            <span class="text-gray-600">Items</span>
+            <span id="itemCount" class="font-semibold">0</span>
+          </div>
+
+          <div class="flex justify-between text-lg">
+              <span class="text-gray-600">Subtotal</span>
+              <span id="subtotal" class="font-semibold">₹0</span>
+          </div>
+
+          <div class="flex justify-between text-lg">
+              <span class="text-gray-600">GST (5%)</span>
+              <span id="gst" class="font-semibold">₹0</span>
+          </div>
+
+          <hr class="my-4">
+
+          <div class="flex justify-between text-2xl font-bold text-indigo-700">
+              <span>Total</span>
+              <span id="totalAmount">₹0</span>
+          </div>
+        </div>
+
+        <button
+          onclick="generateBill()"
+          class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-4 rounded-2xl text-lg font-semibold mt-8">
+
+          Generate Final Bill
+
+        </button>
+
+        <button class="w-full bg-green-600 hover:bg-green-700 text-white py-4 rounded-2xl text-lg font-semibold mt-4 transition duration-300 shadow-lg">
+          Print Invoice
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white shadow-inner py-5 text-center text-gray-500 mt-10">
+    © 2026 Pharmacy Management System | Billing Module
+  </footer>
+
+</body>
+</html>

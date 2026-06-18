@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pharmacy Management System</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen font-sans">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-lg px-8 py-4 flex justify-between items-center">
+
+    <h1 class="text-2xl font-bold text-indigo-600">
+        Pharmacy Management System
+    </h1>
+
+    <div class="flex gap-6">
+
+        <a
+            href="/"
+            class="text-gray-700 hover:text-indigo-600 font-semibold">
+            Dashboard
+        </a>
+
+        <a
+            href="/medicines"
+            class="text-gray-700 hover:text-indigo-600 font-semibold">
+            Medicines
+        </a>
+
+        <a
+            href="/billing"
+            class="text-gray-700 hover:text-indigo-600 font-semibold">
+            Billing
+        </a>
+
+        <a
+            href="/purchase"
+            class="text-gray-700 hover:text-indigo-600 font-semibold">
+            Purchase Orders
+        </a>
+
+    </div>
+
+</nav>
+
+  <!-- Hero Section -->
+  <section class="max-w-7xl mx-auto px-6 py-12">
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+
+      <!-- Left Content -->
+      <div>
+        <h2 class="text-5xl font-extrabold text-gray-800 leading-tight">
+          Smart Pharmacy
+          <span class="text-indigo-600">Management System</span>
+        </h2>
+
+        <p class="text-gray-600 text-lg mt-6 leading-relaxed">
+          Manage medicines, billing, customers, suppliers, and inventory
+          efficiently using a modern Pharmacy Management System built using
+          Oracle Database, Express.js, and Node.js.
+        </p>
+
+        <div class="flex gap-4 mt-8">
+          <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-4 rounded-2xl font-semibold shadow-lg transition duration-300">
+            Get Started
+          </button>
+
+          <button class="bg-white hover:bg-gray-100 border border-gray-300 text-gray-700 px-6 py-4 rounded-2xl font-semibold shadow transition duration-300">
+            Learn More
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Card -->
+      <div class="bg-white rounded-3xl shadow-2xl p-8">
+        <h3 class="text-2xl font-bold text-gray-800 mb-6">
+          System Overview
+        </h3>
+
+        <div class="grid grid-cols-2 gap-6">
+
+          <div class="bg-blue-50 p-6 rounded-2xl text-center shadow-sm">
+            <h4 class="text-4xl font-bold text-blue-600">120+</h4>
+            <p class="text-gray-600 mt-2">Medicines</p>
+          </div>
+
+          <div class="bg-green-50 p-6 rounded-2xl text-center shadow-sm">
+            <h4 class="text-4xl font-bold text-green-600">50+</h4>
+            <p class="text-gray-600 mt-2">Customers</p>
+          </div>
+
+          <div class="bg-purple-50 p-6 rounded-2xl text-center shadow-sm">
+            <h4 class="text-4xl font-bold text-purple-600">₹12K</h4>
+            <p class="text-gray-600 mt-2">Daily Revenue</p>
+          </div>
+
+          <div class="bg-red-50 p-6 rounded-2xl text-center shadow-sm">
+            <h4 class="text-4xl font-bold text-red-600">10</h4>
+            <p class="text-gray-600 mt-2">Low Stock Alerts</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="max-w-7xl mx-auto px-6 pb-16">
+
+    <h2 class="text-4xl font-bold text-center text-gray-800 mb-12">
+      Main Features
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+      <div class="bg-white rounded-3xl shadow-lg p-8 hover:scale-105 transition duration-300">
+        <div class="text-5xl mb-4">💊</div>
+        <h3 class="text-2xl font-bold text-gray-800 mb-3">
+          Medicine Management
+        </h3>
+        <p class="text-gray-600 leading-relaxed">
+          Add, update, delete, and manage medicine inventory efficiently.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-lg p-8 hover:scale-105 transition duration-300">
+        <div class="text-5xl mb-4">🧾</div>
+        <h3 class="text-2xl font-bold text-gray-800 mb-3">
+          Billing System
+        </h3>
+        <p class="text-gray-600 leading-relaxed">
+          Generate bills quickly and manage pharmacy transactions.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-lg p-8 hover:scale-105 transition duration-300">
+        <div class="text-5xl mb-4">👥</div>
+        <h3 class="text-2xl font-bold text-gray-800 mb-3">
+          Customer Records
+        </h3>
+        <p class="text-gray-600 leading-relaxed">
+          Store customer details and maintain purchase history.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-lg p-8 hover:scale-105 transition duration-300">
+        <div class="text-5xl mb-4">📦</div>
+        <h3 class="text-2xl font-bold text-gray-800 mb-3">
+          Inventory Tracking
+        </h3>
+        <p class="text-gray-600 leading-relaxed">
+          Monitor stock quantity and low-stock medicine alerts.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-white shadow-inner py-6 text-center text-gray-500">
+    © 2026 Pharmacy Management System | DBMS Project
+  </footer>
+
+</body>
+</html>
